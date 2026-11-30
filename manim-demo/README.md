@@ -115,6 +115,18 @@ cd assortment && python3 gen_assortment.py . && cd ..
 
 Both generators use a fixed random seed, so they produce the same numbers every time.
 
+## Single-file versions (`standalone/`)
+
+`standalone/build_standalone.py` packs each demo into one offline HTML file, with its data, video clips and the d3 library embedded, plus `manim-demos-all.html`, which holds all of them as tabs. The two dashboards run on `standalone/dash-shim.js`, a small stand-in for the Claude dashboard runtime. Open any of the files straight from disk; no server or internet connection is needed. Fonts come from Google Fonts when online and fall back to system fonts offline.
+
+Rebuild them after changing any demo. The script needs d3 v7 (for example from `npm install d3@7.9.0`):
+
+```bash
+python3 standalone/build_standalone.py node_modules/d3/dist/d3.min.js standalone/dist
+```
+
+The all-in-one file needs a 2023 or later version of Chrome, Edge, Firefox or Safari, because it unpacks each tab with the browser's built-in gzip support.
+
 ## Versions used
 
 Python 3.13. Manim Community 0.22.1. ManimGL 1.7.2. Model: sentence-transformers/all-MiniLM-L6-v2 (ONNX build).
