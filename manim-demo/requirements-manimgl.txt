@@ -1,0 +1,10 @@
+# For embeddings/ (ManimGL, 3Blue1Brown's own library, plus the embedding pipeline).
+# Tested on Python 3.13. Also needs ffmpeg and an OpenGL 3.3 context (any desktop GPU;
+# on a headless Linux box use xvfb-run with Mesa).
+manimgl==1.7.2
+setuptools==79.0.1        # ManimGL 1.7.2 still imports pkg_resources, removed in newer setuptools
+audioop-lts==0.2.2        # Python 3.13 removed audioop, which ManimGL's audio dependency needs
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+scikit-learn==1.9.1
