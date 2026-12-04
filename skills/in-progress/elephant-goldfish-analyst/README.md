@@ -54,6 +54,40 @@ python3 scripts/ledger.py retest all
 python3 scripts/ledger.py paper
 ```
 
+## Before using it at work
+
+- **Check your data policy.** The agent and its subagents read the rows they analyse, so the data goes to the model. Ask your data or IT team whether that is allowed for each dataset.
+- **Keep data out of git.** The ledger copies the data into `analysis/explore.csv`, `analysis/holdout.csv` and `analysis/confirm.csv`. Work in a private folder, never in a shared repository.
+- **Mask what you can.** Store, customer and SKU identifiers can be replaced with stable codes; the method only needs consistent labels.
+- **Install the libraries** the agent's test scripts usually need: `pip install pandas numpy scipy scikit-learn`.
+- **Confirm roles yourself.** The agent stops and asks which column is the outcome and which columns are recorded after it. That answer is yours to give, and leakage hides there.
+
+## Working through a list of requests
+
+The full flow is thorough and slow: a typical analysis takes 10 to 20 subagent runs (critics, testers, referees) and can hit usage limits. Triage the list first:
+
+| Request looks like | Use |
+|---|---|
+| A lookup: "what were fall sales by region last year?" | Answer directly. No ledger: nothing is being inferred. |
+| A pattern someone will act on: "is Alberta's rush moving earlier?" | `init` + `schema`, one or two claims, a tester each, `audit`. Skip the referee. |
+| A decision with money or reputation at stake: "should we shift fall stock to October?" | The full flow: all stages, critic, testers on two models, `seeds all`, paper, referee rounds, audit. |
+
+Keep one workspace per question (one dataset, one sealed holdout); never reuse a holdout across unrelated questions. Give every requester the paper's abstract and the audit file, not the agent's chat summary.
+
+## Command reference
+
+Run `python3 scripts/ledger.py <command> --help` for options.
+
+| Stage | Commands |
+|---|---|
+| Set up | `init`, `profile`, `schema`, `types` |
+| Each claim | `register` (lint, smoke run and mutation gate), `run`, `replay`, `goldfish` |
+| Each stage | `waive`, `close`, `reopen` |
+| Robustness | `seeds` (rerun under several seeds), `skip` (a claim left untested by design, such as a fixed-sequence rule) |
+| Revisions | `supersede`, `withdraw`, `referee`, `respond` |
+| Publish | `paper`, `report`, `audit`, `verify` |
+| New data | `extend`, `retest` |
+
 ## What an auditor gets
 
 | File | What it is |
@@ -94,6 +128,9 @@ The report ends with a coverage map: each kind is tested, waived with a reason (
 | refuted | falsified and confirmed the same way (a finding too) |
 | contested | a tester disagreed; not an insight until reconciled |
 | blocked | a prescriptive claim whose supporting claim is not established |
+| seed-sensitive | the verdict changes with the random seed, so it is not a finding |
+| superseded | replaced by a later, better-designed test; read the later one |
+| not tested | registered but deliberately not run (for example by a fixed-sequence rule) |
 | held / BROKE / REVIVED on fresh data | the frozen test rerun on data published after the seal |
 
 ## Known limits
@@ -102,4 +139,5 @@ The report ends with a coverage map: each kind is tested, waived with a reason (
 - Associations are never causes. Prescriptive claims are backtests until a field test confirms them.
 - Recorded sales understate demand when stores run out, so stock-out data makes policy tests honest.
 - Three rules rest on the agent's discipline alone: explore without reading the holdout, set honest thresholds, and judge novelty.
-- Small samples (a handful of years) limit what any test can establish; reports say so.
+- Small samples (a handful of years) limit what any test can establish; reports say so. "Not significant" means "not detected", not "no effect".
+- Not yet built: a lint for claim wording (causal words in an association, "every" where the test allows exceptions). The critic covers it for now.
