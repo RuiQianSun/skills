@@ -1,0 +1,21 @@
+province,year,sales,months,worst_grade,change_vs_prior_year_pct
+Alberta,2024,534304,2,A,
+Alberta,2025,539262,2,B,0.9
+British Columbia,2024,493962,2,A,
+British Columbia,2025,480906,2,B,-2.6
+Manitoba,2024,155753,2,A,
+Manitoba,2025,152506,2,C,-2.1
+New Brunswick,2024,89841,2,B,
+New Brunswick,2025,89564,2,A,-0.3
+Newfoundland and Labrador,2024,35940,2,E,
+Newfoundland and Labrador,2025,47570,2,D,32.4
+Nova Scotia,2024,84890,2,A,
+Nova Scotia,2025,86490,2,A,1.9
+Ontario,2024,975109,2,A,
+Ontario,2025,994944,2,B,2.0
+Prince Edward Island,2024,17363,2,A,
+Prince Edward Island,2025,15976,2,A,-8.0
+Quebec,2024,687533,2,B,
+Quebec,2025,658943,2,B,-4.2
+Saskatchewan,2024,129611,2,A,
+Saskatchewan,2025,143700,2,C,10.9

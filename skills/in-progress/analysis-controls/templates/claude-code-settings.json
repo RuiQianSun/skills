@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 scripts/gate.py requests >/dev/null 2>/tmp/gate.err || { cat /tmp/gate.err >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}

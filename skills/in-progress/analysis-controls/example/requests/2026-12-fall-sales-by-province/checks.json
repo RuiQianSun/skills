@@ -1,0 +1,77 @@
+{
+  "request": "Fall (Oct+Nov) tire-store sales by province, 2025 vs 2024",
+  "result": "result.csv",
+  "headline": {
+    "label": "Oct+Nov 2025 sales, 10 provinces ($ thousands)",
+    "column": "sales",
+    "filter": {
+      "year": "2025"
+    }
+  },
+  "reconcile": [
+    {
+      "column": "sales",
+      "filter": {
+        "year": "2025"
+      },
+      "trusted_total": 3218291,
+      "tolerance_pct": 0.5,
+      "source": "Statistics Canada Canada row, Oct+Nov 2025"
+    }
+  ],
+  "grain": [
+    "province",
+    "year"
+  ],
+  "row_count": {
+    "min": 20,
+    "max": 20
+  },
+  "completeness": {
+    "column": "year",
+    "expected": [
+      "2024",
+      "2025"
+    ],
+    "per": "province"
+  },
+  "ranges": {
+    "sales": {
+      "min": 0
+    },
+    "months": {
+      "min": 2,
+      "max": 2
+    }
+  },
+  "no_future": {
+    "column": "year",
+    "as_of": "2025"
+  },
+  "benchmark": {
+    "value": "sales",
+    "period": "year",
+    "entity": "province",
+    "lag": 1,
+    "max_change_pct": 15,
+    "approved_exceptions": {
+      "Newfoundland and Labrador 2025": "investigated 2026-12-04: NL sales ran about 20% above 2024 through most of 2025, and the 2024 base month is graded E; reported with both facts stated"
+    }
+  },
+  "second_pass": {
+    "file": "second_pass.json",
+    "key": "headline",
+    "tolerance_pct": 0.5
+  },
+  "quality": {
+    "column": "worst_grade",
+    "worst_allowed": "D",
+    "label": [
+      "province",
+      "year"
+    ],
+    "approved_exceptions": {
+      "Newfoundland and Labrador 2024": "October 2024 is graded E (use with caution) by Statistics Canada; reported with that grade stated"
+    }
+  }
+}
